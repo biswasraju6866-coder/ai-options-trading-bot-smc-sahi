@@ -1,0 +1,6 @@
+{
+  "name": "Synthetic Edge Pro — UltrasonicOS 7-Agent Desk",
+  "description": "Institutional single-page AI options and MCX commodity trading command center with 7-agent UltrasonicOS pipeline, Put-Call Parity synthetic futures, SMC/OI confluence, SQLite persistence, and Sahi Broker API.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

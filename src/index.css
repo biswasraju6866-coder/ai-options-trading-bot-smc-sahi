@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-space: #040814;
+  --bg-bento: #080f20;
+  --bg-bento-elevated: #0c162e;
+  --border-bento: rgba(56, 189, 248, 0.14);
+  --accent-cyan: #38bdf8;
+  --accent-violet: #8b5cf6;
+  --accent-emerald: #10b981;
+  --accent-rose: #f43f5e;
+  --accent-amber: #f59e0b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-space);
+  color: #e2e8f0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bento Cell Surface — single elevation, hairline border */
+.bento-cell {
+  background: linear-gradient(180deg, rgba(11, 20, 42, 0.94) 0%, rgba(7, 13, 28, 0.97) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.14);
+  border-radius: 10px;
+}
+
+.bento-cell-core {
+  background: radial-gradient(circle at 50% 34%, rgba(56, 189, 248, 0.09) 0%, rgba(139, 92, 246, 0.045) 36%, rgba(7, 13, 28, 0.98) 72%);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  border-radius: 10px;
+}
+
+/* Living AI Core Keyframe Animations */
+@keyframes orbitCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitCCW {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes corePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  38% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  56% {
+    transform: scale(1.02);
+    opacity: 0.93;
+  }
+  72% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes auraBreath {
+  0%, 100% {
+    transform: scale(0.94);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.14);
+    opacity: 0.72;
+  }
+}
+
+@keyframes packetFlow {
+  from {
+    stroke-dashoffset: 64;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ledPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.38;
+    transform: scale(0.8);
+  }
+}
+
+.animate-orbit-cw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbitCW 16s linear infinite;
+}
+
+.animate-orbit-ccw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbitCCW 22s linear infinite;
+}
+
+.animate-core-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: corePulse 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-aura-breath {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: auraBreath 3.6s ease-in-out infinite;
+}
+
+.animate-packet-in {
+  stroke-dasharray: 8 24;
+  animation: packetFlow 1.75s linear infinite;
+}
+
+.animate-packet-out {
+  stroke-dasharray: 6 26;
+  animation: packetFlow 1.45s linear infinite;
+}
+
+.animate-led {
+  animation: ledPulse 1.55s ease-in-out infinite;
+}
+
+.animate-radar-sweep {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbitCW 5.5s linear infinite;
+}
+
+.animate-orbit-slow-ccw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbitCCW 32s linear infinite;
+}
+
+.desk-scroll::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.desk-scroll::-webkit-scrollbar-track {
+  background: rgba(8, 15, 32, 0.5);
+}
+
+.desk-scroll::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.28);
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orbit-cw,
+  .animate-orbit-ccw,
+  .animate-orbit-slow-ccw,
+  .animate-radar-sweep,
+  .animate-core-pulse,
+  .animate-aura-breath,
+  .animate-packet-in,
+  .animate-packet-out,
+  .animate-led {
+    animation: none !important;
+  }
+}
